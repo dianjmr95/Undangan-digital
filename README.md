@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Undangan Digital Fullstack (Next.js + Supabase)
 
-## Getting Started
+Project undangan pernikahan digital modern dan elegan, production-ready untuk Vercel.
 
-First, run the development server:
+## Stack
+- Next.js App Router + TypeScript
+- Tailwind CSS
+- Shadcn-style reusable UI components
+- Supabase (Auth, Database, Realtime, RLS)
+- React Hook Form + Zod
+- Recharts (admin analytics)
 
+## Fitur
+- Landing undangan lengkap: opening, hero, countdown, event detail, maps, love story, gallery, RSVP, wishes realtime, amplop digital, music control, share link.
+- Personalisasi tamu via URL: `/invitation/[guestName]`.
+- RSVP tersimpan ke Supabase.
+- Wedding wishes realtime.
+- Admin dashboard `/admin`: login, statistik, chart, search/filter RSVP, export CSV, CRUD tamu/gallery/events/gift/love story/settings.
+- Bonus: dark mode, guest QR check-in endpoint, download undangan jadi image, dynamic SEO metadata.
+
+## Setup
+1. Install dependency
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Copy env
+```bash
+cp .env.example .env.local
+```
+Isi value:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `NEXT_PUBLIC_SITE_URL`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Buat schema Supabase
+- Buka SQL Editor Supabase
+- Jalankan file [supabase/schema.sql](/d:/undangan/undangan-digital/supabase/schema.sql)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Buat admin user
+- Tambahkan user via Supabase Auth
+- Set `profiles.is_admin = true` untuk user tersebut
 
-## Learn More
+5. Jalankan local
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy Vercel
+1. Push repo ke Git provider
+2. Import project ke Vercel
+3. Set semua env vars yang sama dengan `.env.local`
+4. Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Catatan Security
+- RLS aktif semua tabel
+- Public hanya akses data publik + insert RSVP/wishes
+- Operasi admin dibatasi policy `is_admin()`
+- Service role key hanya dipakai server-side (API check-in/admin ops)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Struktur
+- `app/` route App Router
+- `components/` UI + section komponen
+- `lib/` env, validator, supabase helpers
+- `hooks/` hooks reusable
+- `types/` typed models
+- `services/` query & data composition
+- `utils/` helper umum
+- `public/` static assets
+- `styles/` style tambahan
+- `supabase/` SQL schema
